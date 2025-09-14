@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Smart Login System</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/index.css"> 
+<body>
+
+  <nav class="navbar">
+    <a class="navbar-brand" href="#">Home</a>
+    <a class="navbar-brand" href="signin.html">Logout</a>
+  </nav>
+
+  <div class="main-content">
+    <div class="welcomeUser">
+      Welcome, <span id="userNameDisplay">User</span>!
+    </div>
+  </div>
+
+  <script>
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let loggedInUser = JSON.parse(localStorage.getItem("loggedInUser")); 
+
+    if(loggedInUser) {
+      document.getElementById("userNameDisplay").textContent = loggedInUser.name;
+    } else {
+      alert("You need to sign in first!");
+      window.location.href = "index.html"; 
+    }
+  </script>
+  
+</body>
+</html>
